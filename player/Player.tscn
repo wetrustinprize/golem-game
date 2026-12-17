@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://6dibfiob1akv"]
+
+[ext_resource type="Script" uid="uid://dj5sfs4q22be" path="res://player/scripts/PlayerMovement.cs" id="1_ulp21"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ywf6o"]
+
+[node name="Player" type="CharacterBody3D" unique_id=1541951827]
+
+[node name="PlayerMovement" type="Node" parent="." unique_id=1274650135 node_paths=PackedStringArray("player", "head", "camera")]
+script = ExtResource("1_ulp21")
+player = NodePath("..")
+head = NodePath("../Head")
+camera = NodePath("../Head/Camera3D")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2079386746]
+shape = SubResource("CapsuleShape3D_ywf6o")
+
+[node name="Head" type="Node3D" parent="." unique_id=2047752977]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5610206, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Head" unique_id=1539537607]
